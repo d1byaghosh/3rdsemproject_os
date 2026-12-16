@@ -1,0 +1,641 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows vs Linux for Students</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink:#4A4143;
+  --cream:#F4E8D8;
+  --paper:#F1E6D5;
+  --pink:#E8B7B9;
+  --amber:#E5B77E;
+  --blue:#B7C6CE;
+  --sage:#B7C6B8;
+  --rust:#A65F5B;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --font:"Outfit",sans-serif;
+}
+
+* { box-sizing:border-box; margin:0; }
+
+body {
+  background:transparent;
+  color:var(--cream);
+  font:16px/1.45 var(--font);
+  overflow:hidden;
+}
+
+#deck {
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+}
+
+.slide {
+  position:absolute;
+  inset:0;
+  display:none;
+  overflow-y:auto;
+  padding:20px;
+}
+
+.slide.active {
+  display:flex;
+  animation:enter .5s ease;
+}
+
+@keyframes enter {
+  from { opacity:0; transform:translateX(35px); }
+  to { opacity:1; transform:translateX(0); }
+}
+
+.t0 { --bg:#4A4143; --hot:#E8B7B9; --hot2:#E5B77E; }
+.t1 { --bg:#596B73; --hot:#E5B77E; --hot2:#D5A8A4; }
+.t2 { --bg:#6F827D; --hot:#F0D8B7; --hot2:#D99A7E; }
+.t3 { --bg:#A65F5B; --hot:#B7C6B8; --hot2:#E7C7A8; }
+.t4 { --bg:#646C73; --hot:#D99A7E; --hot2:#B7C6CE; }
+
+.inner {
+  width:100%;
+  max-width:1900px;
+  height:100%;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.box {
+  width:100%;
+  height:92vh;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:clamp(20px, 3vw, 50px);
+  background:var(--paper);
+  color:var(--ink);
+  border:3px solid var(--ink);
+  border-radius:34px 10px;
+
+}
+
+.body {
+  flex:1;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:35px;
+  align-items:center;
+  align-content:center;
+  padding-top:25px;
+}
+
+.head {
+  text-align: center;
+  padding-bottom: 18px;
+  border-bottom: 3px dashed #4A414333;
+  transform: translateY(-10px);
+}
+
+.badge {
+  display:inline-block;
+  padding:.55em 1.2em;
+  background:var(--ink);
+  color:var(--hot);
+  border-radius:30px;
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  box-shadow:4px 4px 0 var(--hot2);
+}
+
+h1,h2 {
+  font-weight:900;
+  line-height:0.95;
+  letter-spacing:-.035em;
+  text-wrap:balance;
+  margin-top:.1em;
+  text-shadow:.055em .055em 0 var(--hot);
+}
+
+h1 {
+  font-size:clamp(1.5rem,min(3.8vw,6vh),3.2rem);
+}
+h2 { font-size:clamp(1.7rem,4vw,3.1rem); }
+
+.subtitle {
+  color:#596B73;
+  font-size:1.2rem;
+  font-weight:600;
+  margin-bottom:16px;
+}
+
+.points {
+  list-style:none;
+  display:grid;
+  gap:12px;
+  padding:0;
+}
+
+.points li {
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  transition:transform .3s;
+}
+
+.points li:hover { transform:translateX(8px); }
+
+.points li::before {
+  content:"✦";
+  flex:none;
+  display:grid;
+  place-items:center;
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:var(--hot);
+  border:2px solid var(--ink);
+  box-shadow:3px 3px var(--ink);
+}
+
+.media {
+  width:100%;
+  max-width:600px;
+  justify-self:center;
+}
+
+.frame {
+  position:relative;
+  aspect-ratio:4/3;
+  overflow:hidden;
+  border-radius:24px;
+}
+
+.frame svg,.frame img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+
+.frame img {
+  object-fit:contain;
+  background:var(--paper);
+}
+
+.foot { display:none; }
+
+.deep {
+  margin-top:20px;
+  padding:10px 20px;
+  border:2px solid var(--ink);
+  border-radius:30px;
+  background:var(--ink);
+  color:var(--cream);
+  font:600 1rem var(--font);
+  cursor:pointer;
+  box-shadow:5px 5px var(--hot2);
+}
+
+.deep:hover { transform:scale(1.05); }
+
+dialog {
+  width:min(560px,90vw);
+  max-height:85vh;
+  margin:auto;
+  padding:26px;
+  border:3px solid var(--ink);
+  border-radius:30px 10px;
+  background:var(--paper);
+  color:var(--ink);
+  box-shadow:12px 12px var(--hot),
+             24px 24px var(--hot2);
+}
+
+dialog::backdrop {
+  background:#4A4143bb;
+  backdrop-filter:blur(4px);
+}
+
+dialog h3 {
+  font-size:1.6rem;
+  font-weight:900;
+}
+
+dialog ul {
+  margin:18px 0;
+  padding-left:20px;
+  display:grid;
+  gap:12px;
+}
+
+dialog button {
+  padding:10px 22px;
+  border:0;
+  border-radius:30px;
+  background:var(--ink);
+  color:var(--cream);
+  cursor:pointer;
+}
+
+@media(max-width:800px) {
+  .slide { padding:25px 20px; }
+  .body { grid-template-columns:1fr; }
+  .media { max-width:340px; }
+  .box {
+    padding:30px 24px;
+    box-shadow:7px 7px var(--hot),
+               14px 14px var(--hot2);
+  }
+  .badge {
+  display: none;
+}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none!important;
+    transition:none!important;
+  }
+}
+.slide:first-child .box {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.slide:first-child .head {
+  width: 100%;
+  text-align: center;
+  border-bottom: none;
+  padding-bottom: 15px;
+  transform: none;
+}
+
+.slide:first-child .body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding-top: 0;
+  text-align: center;
+}
+
+.slide:first-child .body > div:first-child {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.slide:first-child .subtitle {
+  max-width: 950px;
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.slide:first-child .points {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.slide:first-child .points li {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-weight: 700;
+}
+
+.slide:first-child .points li::before {
+  display: none;
+}
+
+/* Completely remove cover image */
+.slide:first-child .media {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+<main id="deck"></main>
+
+<dialog id="modal">
+  <h3></h3>
+  <ul></ul>
+  <form method="dialog">
+    <button>Got it</button>
+  </form>
+</dialog>
+
+<script>
+const slides = [
+{
+ type:"cover",
+ badge:"The OS showdown",
+ title:"Windows vs Linux: The Startup Process",
+ subtitle:"When a modern computer powers on, several seconds pass before the user reaches a responsive, usable desktop. Although both Windows and Linux aim to transition hardware from a cold, uninitialized state into an interactive operating system environment, they achieve this through different architectural designs, initialization sequences, service models, and session handoffs.",
+ points:[
+  "NAME - Dibya Ghosh",
+  "COLLEGE - Atria Institute of Technology",
+  "Subject - Operating System",
+ ],
+
+},
+{
+ type:"content",
+ badge:"Round 01",
+ title:"Tech Stack",
+ subtitle:"This project tracks and visualizes how fast Windows and Ubuntu Linux start up, using OS-specific scripts and Python to collect, store, and display boot performance data.",
+ points:[
+  "PowerShell (.ps1) – Windows: Collects Windows boot details, running processes, services, and performance data.",
+  "Bash (.sh) – Ubuntu: Collects Ubuntu boot details, running processes, services, and performance stats.",
+  "Python: Cleans and organizes the collected data, writes CSV files, and builds charts.",
+  "CSV Files: Used to store monitoring results in a structured format, allowing historical data to be maintained and analyzed.",
+  "Matplotlib: Plots charts showing boot time, CPU use, process activity, and other metrics.",
+  "Windows Task Scheduler & Linux systemd: Runs the collection scripts automatically at startup."
+ ],
+ art:"speed",
+ image:"flowchart.png",
+},
+{
+ type:"content",
+ badge:"Round 02",
+ title:"Ubutu Linux vs Windows 11 virtual machine specification",
+ subtitle:"Side-by-side VM Ware hardware settings for Ubuntu and Windows 11 ",
+points:[
+  "Ubuntu 64-bit and Windows 11 x64 virtual machines",
+  "Memory: 4 GB RAM allocated to each VM",
+  "Processors: 2 CPU cores assigned to each VM",
+  "storage: 24 GB virtual disk for Ubuntu, 64 GB for Windows 11",
+  "Windows requires significantly more hard disk space than Linux"
+],
+  image:"setting.png",
+ 
+},
+
+{
+  type:"content",
+  badge:"Round 05",
+  title:"How Windows Starts Up",
+  subtitle:"The Windows boot process follows a sequence of stages, from firmware initialization to loading the desktop environment.",
+  points:[
+    "UEFI Firmware: Performs POST and initializes hardware before selecting the Windows boot entry",
+    "Windows Boot Manager: bootmgfw.efi reads the BCD store and identifies the operating system to load",
+    "Windows OS Loader: winload.efi loads the Windows kernel, HAL, registry and essential boot drivers",
+    "NT Kernel: ntoskrnl.exe initializes system components and starts essential system processes",
+    "System Initialization: smss.exe, wininit.exe and winlogon.exe coordinate the startup of system services",
+    "Logon and Desktop: Windows handles user authentication and launches Explorer and startup applications"
+  ],
+  image:"win_boot.png",
+},
+
+{
+ type:"content",
+ badge:"Round 03 · Verdict",
+ title:"Process-Level CPU Usage Monitoring in Windows",
+ subtitle:"The two snapshots were taken at 30-second intervals, capturing CPU usage data for the top five processes.So, the overall monitoring interval was approximately 2 minutes.",
+ points: [
+  "svchost.exe: Identify the PID consuming the most CPU and determine which Windows service it hosts",
+  "msedge.exe: Identify the Edge process consuming the most CPU",
+  "dwm.exe: Monitor CPU usage associated with desktop rendering",
+  "WindowsTerminal.exe: Track CPU usage of individual terminal processes",
+  "MsMpEng.exe: Monitor Windows Defender CPU activity"
+],
+  image:"win_graph.png",
+},
+
+{
+  type:"content",
+  badge:"Round 06",
+  title:"How Ubuntu Linux Starts Up",
+  subtitle:"Ubuntu uses a modular boot process in which separate components work together to initialize the operating system.",
+  points:[
+    "Firmware: BIOS/UEFI performs POST and initializes hardware components",
+    "GRUB 2 Bootloader: Reads grub.cfg and loads the selected Linux kernel and initramfs",
+    "Linux Kernel: Initializes memory, detects hardware and prepares the system environment",
+    "initramfs: Loads essential drivers and helps mount the actual root filesystem",
+    "systemd (PID 1): Starts system services, mounts, sockets and other units based on dependencies",
+    "Login and Desktop: GDM or another display manager handles login and launches GNOME or KDE"
+  ],
+  image:"ubn_boot.png",
+},
+
+{
+ type:"content",
+ badge:"Round 04 ",
+ title:"Process-Level CPU Usage Monitoring in ubuntu Linux",
+ subtitle:"The Ubuntu Linux boot process was analyzed across 66 components covering seven major boot phases. The mean cumulative execution time was approximately 25.53 seconds, calculated using the typical execution time of each component.",
+points: [
+    "Firmware: Analyze the time consumed during BIOS/UEFI hardware initialization",
+    "Bootloader: Monitor the time taken by GRUB to load the Linux kernel",
+    "Kernel: Track Linux kernel initialization and hardware detection time",
+    "initramfs: Measure the time taken to initialize the initial RAM filesystem and load essential drivers",
+    "Systemd: Identify systemd startup time and determine which services contribute most to boot delays",
+    "Graphics: Monitor graphics driver initialization and display manager startup time",
+    "User Session: Track desktop environment initialization and the time required to load user applications"
+],
+  image:"ubn_graph.png",
+},
+
+{
+  type:"content",
+  badge:"Round 07 · Comparison",
+  title:"Windows vs. Linux Boot Architecture",
+  subtitle:"Both operating systems follow a structured startup process, but differ in architecture, configuration and system management.",
+  points:[
+    "Bootloader: Windows Boot Manager vs. GRUB 2 or systemd-boot",
+    "Kernel: Windows NT Kernel vs. Open-source Linux Kernel",
+    "Early Boot: Windows boot-start drivers vs. Linux initramfs",
+    "First Process: Windows starts smss.exe, while Linux starts systemd (PID 1)",
+    "Service Manager: Windows Service Control Manager vs. systemd",
+    "Configuration: Windows uses BCD, while Linux commonly uses grub.cfg and kernel parameters",
+    "Recovery: Windows Recovery Environment vs. Linux rescue mode and live USB"
+  ],
+  image:"os_architecture.png",
+},
+
+{
+  type:"content",
+  badge:"Round 08 · Analysis",
+  title:"Design Approach: Windows vs. Linux",
+  subtitle:"The two operating systems take different approaches to managing the startup process.",
+  points:[
+    "Windows: Provides an integrated startup process with most configurations managed automatically",
+    "Windows: Offers simpler management but comparatively limited customization",
+    "Linux: Uses modular components such as GRUB, initramfs, kernel and systemd",
+    "Linux: Provides greater flexibility and control over boot configuration",
+    "Windows: Prioritizes an integrated and standardized user experience",
+    "Linux: Prioritizes customization, transparency and user control"
+  ],
+  image:"design_diff.png",
+},
+
+{
+ type:"closing",
+ badge:"That’s a wrap",
+ title:"Thank You & Q&A",
+ subtitle:"If your interested in the project, you can find the source code on GitHub. Feel free to explore, contribute, or provide feedback. Your insights and suggestions are highly appreciated!",
+ points:[
+  "Git - https://github.com/d1byaghosh/3rdsemproject_os",
+ ],
+  image:"dancing_cat.gif",
+}
+];
+
+const S='stroke="#4A4143" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+
+const art={
+ laptop:`<rect width="400" height="300" fill="#E8B7B9"/>
+ <circle cx="320" cy="65" r="42" fill="#F0D8B7"/>
+ <rect x="85" y="65" width="230" height="155" rx="16" fill="#4A4143"/>
+ <path d="M103 83h97v119h-97z" fill="#B7C6CE"/>
+ <path d="M200 83h97v119h-97z" fill="#E5B77E"/>
+ <path d="M123 112h55M123 137h40M123 162h55M222 112l25 24-25 24M254 168h25" fill="none" ${S}/>
+ <path d="M55 225h290l-20 30H75z" fill="#849CA9" ${S}/>`,
+ speed:`<rect width="400" height="300" fill="#B7C6CE"/>
+ <path d="M70 230a130 130 0 0 1 260 0z" fill="#F4E8D8" ${S}/>
+ <path d="M105 230a95 95 0 0 1 28-67" fill="none" stroke="#A6B5A3" stroke-width="24"/>
+ <path d="M147 152a95 95 0 0 1 106 0" fill="none" stroke="#E5B77E" stroke-width="24"/>
+ <path d="M267 163a95 95 0 0 1 28 67" fill="none" stroke="#A65F5B" stroke-width="24"/>
+ <path d="M200 230l72-92" fill="none" ${S}/>
+ <circle cx="200" cy="230" r="22" fill="#E8B7B9" ${S}/>
+ <path d="M72 30l-30 55h28l-10 45 48-65H78l22-35z" fill="#E5B77E" ${S}/>`,
+ code:`<rect width="400" height="300" fill="#B7C6B8"/>
+ <rect x="55" y="50" width="290" height="205" rx="20" fill="#4A4143"/>
+ <circle cx="87" cy="82" r="10" fill="#D5A8A4"/>
+ <circle cx="118" cy="82" r="10" fill="#E5B77E"/>
+ <circle cx="149" cy="82" r="10" fill="#A9B9A0"/>
+ <g fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M90 130l28 24-28 24" stroke="#E5B77E"/>
+ <path d="M148 154h122" stroke="#F4E8D8"/>
+ <path d="M90 214h80" stroke="#B7C6CE"/>
+ <path d="M198 214h95" stroke="#E8B7B9"/></g>`,
+ money:`<rect width="400" height="300" fill="#F0D8B7"/>
+ <g fill="#E5B77E" ${S}>
+ <ellipse cx="120" cy="240" rx="72" ry="28"/>
+ <ellipse cx="120" cy="200" rx="72" ry="28"/>
+ <ellipse cx="120" cy="160" rx="72" ry="28"/>
+ <ellipse cx="120" cy="120" rx="72" ry="28"/></g>
+ <circle cx="285" cy="142" r="88" fill="#D99A7E" ${S}/>
+ <circle cx="285" cy="142" r="62" fill="#F4E8D8" ${S}/>
+ <path d="M251 143l25 27 48-57" fill="none" stroke="#6F827D" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>`,
+ chat:`<rect width="400" height="300" fill="#D5A8A4"/>
+ <path d="M55 55h200v130H130l-50 48v-48H55z" fill="#F4E8D8" ${S}/>
+ <path d="M205 130h145v105h-20v42l-48-42h-77z" fill="#849CA9" ${S}/>
+ <text x="153" y="156" text-anchor="middle" font-size="112" font-weight="900" fill="#A65F5B">?</text>
+ <text x="277" y="217" text-anchor="middle" font-size="88" font-weight="900" fill="#F4E8D8">!</text>`
+};
+
+const deck=document.getElementById("deck");
+const modal=document.getElementById("modal");
+
+function render(s,i){
+ const tag=s.type==="cover"?"h1":"h2";
+ const picture=`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${art[s.art]}</svg>`;
+ const image=s.image?`<img src="${s.image}" alt="" onerror="this.remove()">`:"";
+
+ return `
+ <section class="slide t${i}">
+ <div class="inner">
+ <article class="box">
+ <header class="head">
+ <${tag}>${s.title}</${tag}>
+ </header>
+
+ <div class="body">
+ <div>
+ <p class="subtitle">${s.subtitle}</p>
+ <ul class="points">
+ ${s.points.map(p=>`<li>${p}</li>`).join("")}
+ </ul>
+ </div>
+
+ <div class="media">
+ <div class="frame">${picture}${image}</div>
+ </div>
+ </div>
+ </article>
+ </div>
+ </section>`;
+}
+
+deck.innerHTML=slides.map(render).join("");
+
+let current=Math.min(
+ Math.max((parseInt(location.hash.slice(1))||1)-1,0),
+ slides.length-1
+);
+
+const pages=[...deck.children];
+
+function go(n){
+ current=Math.max(0,Math.min(n,pages.length-1));
+
+ pages.forEach((p,i)=>{
+  p.classList.toggle("active",i===current);
+  p.inert=i!==current;
+ });
+
+ history.replaceState(null,"","#"+(current+1));
+}
+
+deck.addEventListener("click",e=>{
+ const btn=e.target.closest(".deep");
+ if(!btn)return;
+
+ const s=slides[+btn.dataset.slide];
+ modal.querySelector("h3").textContent=s.title;
+ modal.querySelector("ul").innerHTML=
+  s.details.map(d=>`<li>${d}</li>`).join("");
+
+ modal.showModal();
+});
+
+document.addEventListener("keydown",e=>{
+ if(modal.open||e.ctrlKey||e.metaKey||e.altKey)return;
+
+ if(e.key==="ArrowRight"||e.key===" "){
+  if(e.target.closest("button"))return;
+  e.preventDefault();
+  go(current+1);
+ }
+
+ if(e.key==="ArrowLeft"){
+  e.preventDefault();
+  go(current-1);
+ }
+});
+
+let startX=0,startY=0;
+
+deck.addEventListener("touchstart",e=>{
+ startX=e.touches[0].clientX;
+ startY=e.touches[0].clientY;
+},{passive:true});
+
+deck.addEventListener("touchend",e=>{
+ const dx=e.changedTouches[0].clientX-startX;
+ const dy=e.changedTouches[0].clientY-startY;
+
+ if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){
+  go(current+(dx<0?1:-1));
+ }
+},{passive:true});
+
+go(current);
+</script>
+</body>
+</html>
